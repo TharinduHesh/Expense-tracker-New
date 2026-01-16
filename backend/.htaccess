@@ -1,0 +1,13 @@
+# backend/.htaccess
+# Place this file in the web-accessible directory that contains backend/api/index.php
+
+RewriteEngine On
+RewriteBase /backend/
+
+# If the file or directory exists, serve it directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Otherwise route all requests to api/index.php
+RewriteRule ^ api/index.php [L,QSA]
